@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya Nama — Data Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #fafaf8; --surface: #ffffff; --text-primary: #1a1a18;
+      --text-secondary: #6b6b66; --text-muted: #a8a8a2; --border: #e8e8e2;
+      --accent: #2d5a3d; --accent-light: #e8f0eb; --accent-hover: #234830;
+      --radius: 12px; --radius-sm: 6px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-primary); font-size: 16px; line-height: 1.6; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(250,250,248,0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 2rem; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--text-primary); text-decoration: none; letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.875rem; color: var(--text-secondary); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text-primary); }
+    section { max-width: 760px; margin: 0 auto; padding: 5rem 2rem; }
+    #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 100px; padding-bottom: 4rem; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: var(--accent-light); padding: 5px 14px; border-radius: 100px; margin-bottom: 1.75rem; width: fit-content; }
+    .hero-eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .hero-title { font-family: 'DM Serif Display', serif; font-size: clamp(2.8rem, 6vw, 4.5rem); line-height: 1.08; letter-spacing: -0.03em; color: var(--text-primary); margin-bottom: 1.5rem; }
+    .hero-title em { font-style: italic; color: var(--accent); }
+    .hero-bio { font-size: 1.05rem; color: var(--text-secondary); max-width: 520px; line-height: 1.75; margin-bottom: 2.5rem; font-weight: 300; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; border-radius: var(--radius-sm); text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--text-primary); border: 1px solid var(--border); }
+    .btn-outline:hover { border-color: var(--text-secondary); background: var(--surface); }
+    .section-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; }
+    .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -0.025em; line-height: 1.15; color: var(--text-primary); margin-bottom: 2.5rem; }
+    .divider { border: none; border-top: 1px solid var(--border); margin-bottom: 3rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .about-text p { color: var(--text-secondary); line-height: 1.8; font-weight: 300; margin-bottom: 1rem; }
+    .about-facts { display: flex; flex-direction: column; gap: 1.25rem; }
+    .fact-item { padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+    .fact-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .fact-value { font-size: 0.95rem; color: var(--text-primary); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+    .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; transition: border-color 0.2s, transform 0.2s; }
+    .skill-card:hover { border-color: var(--text-muted); transform: translateY(-2px); }
+    .skill-icon { font-size: 1.4rem; margin-bottom: 0.6rem; }
+    .skill-name { font-size: 0.9rem; font-weight: 500; color: var(--text-primary); margin-bottom: 0.25rem; }
+    .skill-level { font-size: 0.78rem; color: var(--text-muted); }
+    .skill-bar { margin-top: 0.75rem; height: 3px; background: var(--border); border-radius: 100px; overflow: hidden; }
+    .skill-bar-fill { height: 100%; background: var(--accent); border-radius: 100px; }
+    .projects-list { display: flex; flex-direction: column; gap: 1.25rem; }
+    .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; transition: border-color 0.2s, transform 0.2s; text-decoration: none; cursor: pointer; }
+    .project-card:hover { border-color: var(--text-muted); transform: translateY(-2px); }
+    .project-name { font-size: 1rem; font-weight: 500; color: var(--text-primary); margin-bottom: 0.4rem; }
+    .project-desc { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 0.75rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 0.73rem; font-weight: 500; letter-spacing: 0.04em; padding: 3px 10px; border-radius: 100px; background: var(--accent-light); color: var(--accent); }
+    .project-arrow { font-size: 1.1rem; color: var(--text-muted); margin-top: 2px; transition: transform 0.2s, color 0.2s; }
+    .project-card:hover .project-arrow { transform: translate(2px, -2px); color: var(--text-primary); }
+    .drive-note { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.4rem; }
+    .contact-intro { font-size: 1.05rem; color: var(--text-secondary); line-height: 1.75; font-weight: 300; margin-bottom: 2rem; max-width: 480px; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+    .contact-link { display: flex; align-items: center; gap: 12px; padding: 0.9rem 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); text-decoration: none; color: var(--text-primary); font-size: 0.9rem; transition: all 0.2s; }
+    .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateX(4px); }
+    .contact-link-icon { font-size: 1rem; width: 24px; text-align: center; }
+    .contact-link-label { font-weight: 500; }
+    .contact-link-value { margin-left: auto; color: var(--text-muted); font-size: 0.83rem; }
+    footer { text-align: center; padding: 2.5rem 2rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-muted); }
+    .fade-in { opacity: 0; transform: translateY(20px); animation: fadeUp 0.6s ease forwards; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .fade-in:nth-child(1) { animation-delay: 0.05s; }
+    .fade-in:nth-child(2) { animation-delay: 0.15s; }
+    .fade-in:nth-child(3) { animation-delay: 0.25s; }
+    .fade-in:nth-child(4) { animation-delay: 0.35s; }
+    @media (max-width: 600px) { .about-grid { grid-template-columns: 1fr; } .nav-links { display: none; } section { padding: 4rem 1.25rem; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#hero" class="nav-logo">Aditya Nama</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <div class="fade-in"><span class="hero-eyebrow">Available for freelance work</span></div>
+    <h1 class="hero-title fade-in">Hi, I'm <em>Aditya Nama</em> —<br />a data analyst.</h1>
+    <p class="hero-bio fade-in">Motivated and detail-oriented fresher freelance data analyst from Kota, Rajasthan. I help businesses make data-driven decisions using Excel, SQL, and Power BI.</p>
+    <div class="hero-actions fade-in">
+      <a href="#projects" class="btn btn-primary">View my work ↓</a>
+      <a href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUiAvRjMgNSAwIFIKPj4KZW5kb2JqCjIgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YxIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKMyAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkIC9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nIC9OYW1lIC9GMiAvU3VidHlwZSAvVHlwZTEgL1R5cGUgL0ZvbnQKPj4KZW5kb2JqCjQgMCBvYmoKPDwKL0NvbnRlbnRzIDEwIDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDkgMCBSIC9SZXNvdXJjZXMgPDwKL0ZvbnQgMSAwIFIgL1Byb2NTZXQgWyAvUERGIC9UZXh0IC9JbWFnZUIgL0ltYWdlQyAvSW1hZ2VJIF0KPj4gL1JvdGF0ZSAwIC9UcmFucyA8PAoKPj4gCiAgL1R5cGUgL1BhZ2UKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0Jhc2VGb250IC9IZWx2ZXRpY2EtT2JsaXF1ZSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjMgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Db250ZW50cyAxMSAwIFIgL01lZGlhQm94IFsgMCAwIDU5NS4yNzU2IDg0MS44ODk4IF0gL1BhcmVudCA5IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAvVHJhbnMgPDwKCj4+IAogIC9UeXBlIC9QYWdlCj4+CmVuZG9iago3IDAgb2JqCjw8Ci9QYWdlTW9kZSAvVXNlTm9uZSAvUGFnZXMgOSAwIFIgL1R5cGUgL0NhdGFsb2cKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0F1dGhvciAoXChhbm9ueW1vdXNcKSkgL0NyZWF0aW9uRGF0ZSAoRDoyMDI2MDMzMTEwMzMzNiswMCcwMCcpIC9DcmVhdG9yIChcKHVuc3BlY2lmaWVkXCkpIC9LZXl3b3JkcyAoKSAvTW9kRGF0ZSAoRDoyMDI2MDMzMTEwMzMzNiswMCcwMCcpIC9Qcm9kdWNlciAoUmVwb3J0TGFiIFBERiBMaWJyYXJ5IC0gXChvcGVuc291cmNlXCkpIAogIC9TdWJqZWN0IChcKHVuc3BlY2lmaWVkXCkpIC9UaXRsZSAoXChhbm9ueW1vdXNcKSkgL1RyYXBwZWQgL0ZhbHNlCj4+CmVuZG9iago5IDAgb2JqCjw8Ci9Db3VudCAyIC9LaWRzIFsgNCAwIFIgNiAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjEwIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDIxNTIKPj4Kc3RyZWFtCkdhdWBVOWxvI1omQUBzQm9PVXMzIidGR0lcJFpOOzg4ciNXMkNEaTlCbi1NUTdhWy9nRTomX0QqXz9WdCMkWGhGLkI0cF9WITNAIlxtS1pCRmpUV1NrQzxGOWktWVUoKEhVYWE5UDByJT5taHUoKGVkXT1TYG8xK1tiSz1AZGtTWFxYS0hFbygtW0w8R0JIWFMqJCkmW2sjbzpQSzYyUW9DWy4wJj5WSkpYInJPbFdfYmdWQUIqIjMzIWhXIk8/R2toUzlgQSdeWU9UJERZZ24pLihgZFZEVFA1P1knIldoXik3b0ZcWVpWZjRDakxYYTJ1SnQ0IWJYNG9mMFs+a2xRVy9eLGRDLm9nWGNsUzElZ3RbTyglPU5aQ3UpXGIlMCxAU15EYmsubG4hPU8nSWkrZ2xTXi1hOUBGVDBUNionIS03dD1zLCUzIiljKTZcVkoyJ2NnUkBnIUI5TV5rTiNVdUxwLTgvKVlkIUhiVnVbMTtHNXIwdE1qSDguWipKWXRpbVljOE5xMCpzRiQ3UGZMLDQ4PW9VTyNsMlUuaz5pO10mNVVsIjgoam5ZSmVbJyFGcTZgc2dOMmdzPHQxLG5Zc2lkP15rWEllOStOMVBrSjY1XTFhNVZqbm00KV0oYUZVcWRxV1dxWmoqaV80JlhqPy9QIzV1WzViTWAyZUVFcCxJK1ZlbGpvNk02OD8nVWtdSzMoRkwqVWkrIipFUlQ2azhoSj4kI01CZFRoVWkhbDdISlNGNm81dVo5JzdFISRpJHNURyMvU19jJyQ3cCJfMHFAUjNxOC9bPy9vUS5EYSlDSS4zSmBIMHMvX0djbEE5SlMoX0VaZHBkWHMkdSQ9TCdVcF5nXC4ucE0mOTduYiZpb2cjZ2ojP2ZDIy1fZmZIbi9hXD1YYCtpIk9BTzQzOlZPOmdIJ2BvMjNhS2ZjWCc7WHVUYG9zU08iUVFiO2VVaUpoSGxib3JCMDZpQFNPSCxtbidrN19dIUBdTS90I0wlVFxnRU84Z1w1XCFVWzlvaEthYkBmZnVbMTVEOCctZCF1KDBmS1U9a3B1PzxNKUYqXF5tSE86UzMtXEVWNG0yJ0dbLCY6cTIya1oqYjBdSjQ+PTk/bkpZdT4yT2dtVzMwZyhrckVrdUNvTG5CJkZDLWdYLD5Ka0QnWTtRODZFbllLS2RqUFRcQll0UnNpdDxcTClILU0qUUFFTUVQO0VpPy9gJDNvYDdFWW5FS0ZUUTRHQEQ6PylHUSwodS91PGM2dCJiIWs7WDNgNCQqNiNMOz1xXmJGVSledD5JUDtjcGFmT2NiYV1QNjAkcSJ0XCYhLkU+KTModHJ0WzRHWS8qUG03bmAtbiJVTGQpSWljSSRsRUUrPTQnblFpclpVQWlxWFtQLl8hI1hsOj84Zks3Q0FXL11nQDxSLzowYjsiQzljJ1Y8JGkkcC1QVyxiYnRJTVE/SGFMUSlIYHElb18ndVAnb0tAVEZrUydTKmIyXDhVKW5XJGVlWF1qbyVxWmI2dWglVGM7YlBmKV9MK0Q8a2ZuKkUlPm1CNmlVNU8yN3MvbmBUW2BbclJeWVhLYVVZYEtLbHRDa0tYaC5TPztEM1NPaEZZZVlAY011alZmX0UnPFc1bFRNWDdvVStmYCJnOW1adGtKTmJPMVZwc2xYMDFBIkgvQWQmU20lMVhFcEJjW2xbcGAkQU1TMjoqKigzcEFrLDpwXipANms9VT9HOT1RSlEmOidMSUheYF4yTHEoYkJPTSE7ITZSP1xCdDVQI1Q7Yz9xcE1zNElgTCEmPiVlSVRbXlQkVVxbRTlfY21CXT5gbG9NV1opTFdCU001cjNkQSZAXGQhIUMhbjpcVD00MCopZjE3YUQ0RGc8b1YuMWcuQ0oqJDRcXmwrIkpuMl4mWlwwKDBTb20/SEBhWWlGJSRfS3EnbzwoUloycmpbRCciSyQ2J2gocF9FIUk+MF1GQTc8bVRbRXA7PDxZVnFLQVVvSCkkW2YtclszXmBmWVVKZW9XRE1XNFgpSG9NMVlHdF4wKFduQ2o4RiJMZWpHI204Kl9fZTMjKT1VWHJrQWwqZyFbX0kjVkhNYmllQFBWWkI3aGIkbCsuUFY0LFNsUicrNDxjS05aUGAlXlRaNSJcUGwhQktCKSpMNzU4b0lqUSw7SGYuVGtxLURqUGlkYUlsSmpIKW4xYidoSCxSLzkhOmg5TS5rOTdvaEptcDhbbl5YVDY5c29qLkduayZnLiprZkgodWtFUCF1P0trQFVNajJQZlM2ZEgwVHFhaENfWF5aW2NKU2Fjbjo7KEZVRCM3LCtzJUBvOk1MLSFaVVQ4V2lKK2NePVZESCMrPlNAQikrYWo8XF1JYUMuTEBYSj9XT1pdbXMuZGI3YHRgSWI6TldFdVFNO0paQitKVjJZK2xbO2BLYSUvPCpOWkU3SS5YKD5mNzxSRVFYb2g7RDpcMGBzKU5aaSNvJyooYmREZHU/L0B0IWNDbi84TSklOHVJVERBWCwlclQpaXFoIyokV3BaOUYqVSowJm4qME9ORzk4ZmtrYTYoUi0nKyhTV2pIS3JsPkFUczxbVSVmbElqJ2hYJjFpJG9IWDQiVC9ZOEc6KjQ4cmJAVm1Rb1QmLm1waixvMFIqazJwVFRtWkBJIV5GPkwyZlVPMmJMS2lRW2NpKVhKOGY5Y2N1KFBTP1tPW2FmcSI/cTpUQSQwPjJzWkY4c3EoWmI+PSFbOlNrJGh1Ozs+cSJbalAxXTpTK2JbWDUlaikhPylJREdCZ0pISnMpRjRFNyczOStGMWwxNjx0V2FXRFNTVGpUaz1XVmRPZkJyVDFlMjZeWmJAYUpQbUpPQD4uLGEwOXIlbEdDfj5lbmRzdHJlYW0KZW5kb2JqCjExIDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDc0OQo+PgpzdHJlYW0KR2F1YTtiQVEmZyY0UT9tTVMhVF0nU28oUm1xJVlDRDJQdUBXQjUjOE03MikwUFUiUnEiOChWODtKYUJLKk1XV1InRWdDWzMjcF42MUYqNCNfN01dWEpXZ2Q8QixrLyEqSjheIUxcKFkjWyExLV45MkBjb1F1RS5ZMF8/Q0NvZlk/K2dON0RyNiYwLlpCbywyXDE4SHE/aG83WjsnOFlENjBjXEpgKjpQPyFAWlUqZG9gWTRdKS10Y2A8KiNEbGVkaVQoJlEyUmlgTWMhYDhIdHJCIi9PZzlVISVEJ1RfbTo+b2s4amA9bDtcQ0FObSJfO3FdZiwsS1pmXzxXKGgwPWJoY2AoUW8/XShGMDBFRSs/Xzo6L0RlQGxbNytrPT0kQCtePShZZmBLL2pfYjtLbiloZyJxcVgqQkZYTzUxOWloQDVGW0QvIiE2ImM5UVU3UD84Ul10Vi9XRycvN1tTPVgocGlCOGR0YHViUShqUmAybDkoM21xX0tYWDkjQj0iMWNeMTQ6WlQpRDhTQDAmPTVaVmhnTGJcaFcxTDVlTD9HbWotLCp0SiMsVlIyTmxoSig0ZlRxJSg+QERfU0QsZ1A/WGskZS8rN1YmJzlqTmBZZSorcU4tWS5wM2BaaEorRWMsdEcvY0NEXDNUUjpwWyFkSixUUlAvblc9PGxeLSslQ1lBODMmZVRbRGwmOmFpLS1iaU03a0k0R0Z0b1MqWiFXWWNoRFEuPldXV1oyQ0BwTD5HPTtBcC9VLyI3VnQoOmZrX1JaJmc+XSM3NzwvOTMnLjY2IklmLCxeTztBUFRcOmJRTmktPkg+dVNIQiUwT1hPWERQV0BWbG5XZygpPk5WKCRCaGlMLj4yZkBjbV5DYyM9bSFmb1RjZUIvbCZROUooYVplYXJIbl5UKz5mN1hcZDNAW2hLZCp0YjNgS1RoLyFERTZHIyxwNy9iU1teN1FiSS8yY2t1RSFCZi4kXEUmSiZEcklZIk5yfj5lbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCAxMgowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDAwNjEgMDAwMDAgbiAKMDAwMDAwMDExMiAwMDAwMCBuIAowMDAwMDAwMjE5IDAwMDAwIG4gCjAwMDAwMDAzMzEgMDAwMDAgbiAKMDAwMDAwMDUzNSAwMDAwMCBuIAowMDAwMDAwNjUwIDAwMDAwIG4gCjAwMDAwMDA4NTQgMDAwMDAgbiAKMDAwMDAwMDkyMiAwMDAwMCBuIAowMDAwMDAxMjAyIDAwMDAwIG4gCjAwMDAwMDEyNjcgMDAwMDAgbiAKMDAwMDAwMzUxMSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzxhZDE0YjEyNGYyYzAxOTA3OGIxNTJjMDFiNDZkNTliOD48YWQxNGIxMjRmMmMwMTkwNzhiMTUyYzAxYjQ2ZDU5Yjg+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDggMCBSCi9Sb290IDcgMCBSCi9TaXplIDEyCj4+CnN0YXJ0eHJlZgo0MzUxCiUlRU9GCg==" download="Aditya_Nama_Data_Analyst_CV.pdf" class="btn btn-outline">Download CV ↓</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <p class="section-label">About me</p>
+    <h2 class="section-title">Who I am</h2>
+    <hr class="divider" />
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a fresher freelance data analyst passionate about helping businesses make data-driven decisions. I specialize in data cleaning, Excel dashboards, SQL reporting, and Power BI visualizations.</p>
+        <p>I take pride in explaining complex data insights in simple language, managing projects independently, and always delivering on time.</p>
+      </div>
+      <div class="about-facts">
+        <div class="fact-item"><div class="fact-label">Location</div><div class="fact-value">Kota, Rajasthan, India</div></div>
+        <div class="fact-item"><div class="fact-label">Role</div><div class="fact-value">Data Analyst (Freelancer)</div></div>
+        <div class="fact-item"><div class="fact-label">Focus</div><div class="fact-value">Excel, SQL & Power BI</div></div>
+        <div class="fact-item"><div class="fact-label">Education</div><div class="fact-value">B.Com, 2024</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <p class="section-label">What I work with</p>
+    <h2 class="section-title">Skills</h2>
+    <hr class="divider" />
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-icon">📊</div><div class="skill-name">Microsoft Excel</div><div class="skill-level">Pivot Tables, Dashboards, Formulas</div><div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">🗄️</div><div class="skill-name">SQL</div><div class="skill-level">Queries, Joins, Filtering</div><div class="skill-bar"><div class="skill-bar-fill" style="width:82%"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">📈</div><div class="skill-name">Power BI</div><div class="skill-level">Dashboards, Reports, Visualization</div><div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">🧹</div><div class="skill-name">Data Cleaning</div><div class="skill-level">Formatting & Structuring</div><div class="skill-bar"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">📋</div><div class="skill-name">Google Sheets</div><div class="skill-level">Analysis & Reporting</div><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+      <div class="skill-card"><div class="skill-icon">🔧</div><div class="skill-name">MS Office</div><div class="skill-level">Word, Excel, PowerPoint</div><div class="skill-bar"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="section-label">What I've built</p>
+    <h2 class="section-title">Projects</h2>
+    <hr class="divider" />
+    <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.5rem;">Click any project to view it on Google Drive</p>
+    <div class="projects-list">
+
+      <div class="project-card" onclick="window.open('https://drive.google.com/file/d/1Dkzfb_w9G2lt2A63NpcX23XupgQcZemm/view?usp=drive_link','_blank')">
+        <div>
+          <div class="project-name">Cancer Patient Data — Dashboard 1</div>
+          <div class="project-desc">Power BI dashboard analyzing tumor size by cancer stage, cancer stage by age & type, and genetic mutations. Includes smoking status by alcohol use and BMI by exercise frequency.</div>
+          <div class="project-tags"><span class="tag">Power BI</span><span class="tag">Data Visualization</span><span class="tag">Dashboard</span><span class="tag">Healthcare Data</span></div>
+          <div class="drive-note">📁 Opens in Google Drive</div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </div>
+
+      <div class="project-card" onclick="window.open('https://drive.google.com/file/d/1edWb01QskXi8ao4vxYU7Mb1e4_f3F094/view?usp=drive_link','_blank')">
+        <div>
+          <div class="project-name">Cancer Patient Data — Dashboard 2</div>
+          <div class="project-desc">Second page of the cancer analysis covering patient symptoms — swallowing difficulty, wheezing, weight loss, shortness of breath, coughing, and survival months — with country, gender, and survival filters.</div>
+          <div class="project-tags"><span class="tag">Power BI</span><span class="tag">Data Visualization</span><span class="tag">Dashboard</span><span class="tag">Healthcare Data</span></div>
+          <div class="drive-note">📁 Opens in Google Drive</div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </div>
+
+      <div class="project-card" onclick="window.open('https://drive.google.com/file/d/1_79LnAc0k7D5YYO-QZ9eS7i42pLfv-fi/view?usp=drive_link','_blank')">
+        <div>
+          <div class="project-name">Flipkart Sales Data Analysis</div>
+          <div class="project-desc">An interactive Power BI dashboard analyzing 9M+ in total Flipkart sales across 2024–2025. Includes breakdowns by product category, city, ratings, and year — with Headphones as the top-selling product at 2M sales.</div>
+          <div class="project-tags"><span class="tag">Power BI</span><span class="tag">Sales Analysis</span><span class="tag">Dashboard</span><span class="tag">E-Commerce</span></div>
+          <div class="drive-note">📁 Opens in Google Drive</div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </div>
+
+      <div class="project-card" onclick="window.open('https://drive.google.com/file/d/1jk4NZdnfbEH_LYnDD9ck15LrE_27W75J/view?usp=drive_link','_blank')">
+        <div>
+          <div class="project-name">Europe Bank Loan Dashboard</div>
+          <div class="project-desc">A Power BI dashboard analyzing 76M+ in European bank loans across CIBIL score categories — Bad, Poor, Average, Good, and Excellent. Includes age-wise loan breakdown, gender distribution, and country-level mapping across France, Germany, and Spain.</div>
+          <div class="project-tags"><span class="tag">Power BI</span><span class="tag">Banking Data</span><span class="tag">Dashboard</span><span class="tag">Financial Analysis</span></div>
+          <div class="drive-note">📁 Opens in Google Drive</div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </div>
+
+      <div class="project-card" onclick="window.open('https://drive.google.com/file/d/1eBpf4_xzPg4vPGxVXbMxZdZJVaupJhLV/view?usp=drive_link','_blank')">
+        <div>
+          <div class="project-name">Student Performance Analysis</div>
+          <div class="project-desc">A Power BI dashboard analyzing student academic performance across key factors — exam scores by motivation level, school type, teacher quality, and resource access — with attendance and hours studied trend charts.</div>
+          <div class="project-tags"><span class="tag">Power BI</span><span class="tag">Education Data</span><span class="tag">Dashboard</span><span class="tag">Data Analysis</span></div>
+          <div class="drive-note">📁 <a href="https://drive.google.com/file/d/1eBpf4_xzPg4vPGxVXbMxZdZJVaupJhLV/view?usp=drive_link" target="_blank" style="color:var(--accent);text-decoration:none;">View on Google Drive</a></div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </div>
+
+      <div class="project-card" onclick="window.open('https://drive.google.com/file/d/1Izj8QG0W89_gteWYj_8xz0oTTaSXd05q/view?usp=drive_link','_blank')">
+        <div>
+          <div class="project-name">Stock Market Profit Dashboard</div>
+          <div class="project-desc">A Power BI dashboard tracking stock market performance from 2004 to 2025. Shows total profit of 605.88K, annual profit, annual returns, and annual performance trends — with filters by year, month, and day of week.</div>
+          <div class="project-tags"><span class="tag">Power BI</span><span class="tag">Stock Market</span><span class="tag">Financial Analysis</span><span class="tag">Dashboard</span></div>
+          <div class="drive-note">📁 Opens in Google Drive</div>
+        </div>
+        <div class="project-arrow">↗</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="section-label">Get in touch</p>
+    <h2 class="section-title">Contact</h2>
+    <hr class="divider" />
+    <p class="contact-intro">I'm open to freelance data projects — data cleaning, Excel dashboards, SQL reporting, and Power BI. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a class="contact-link" href="tel:+918000661504">
+        <span class="contact-link-icon">📞</span>
+        <span class="contact-link-label">Phone</span>
+        <span class="contact-link-value">+91 8000661504</span>
+      </a>
+      <a class="contact-link" href="mailto:adityanama735@gmail.com">
+        <span class="contact-link-icon">✉</span>
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-value">adityanama735@gmail.com</span>
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/aditya-nama-87964a26b" target="_blank">
+        <span class="contact-link-icon">in</span>
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-value">linkedin.com/in/aditya-nama-87964a26b</sp
